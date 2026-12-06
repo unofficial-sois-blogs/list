@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>unofficial-sois-blogs.github.io</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Configure Tailwind for automatic system dark mode and clean typography -->
+  <script>
+    tailwind.config = {
+      darkMode: 'media',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: [
+              'system-ui',
+              '-apple-system',
+              'BlinkMacSystemFont',
+              '"Segoe UI"',
+              'Roboto',
+              '"Hiragino Kaku Gothic ProN"',
+              '"Hiragino Sans"',
+              'Meiryo',
+              'sans-serif'
+            ]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Gentle green pulse animation for the status text */
+    @keyframes gentleGreenFlash {
+      0%, 100% {
+        opacity: 0.35;
+        color: #64748b; /* slate-500 */
+      }
+      50% {
+        opacity: 1;
+        color: #16a34a; /* gentle green (green-600) */
+      }
+    }
+
+    @keyframes gentleGreenFlashDark {
+      0%, 100% {
+        opacity: 0.35;
+        color: #94a3b8; /* slate-400 */
+      }
+      50% {
+        opacity: 1;
+        color: #4ade80; /* gentle green (green-400) */
+      }
+    }
+
+    .animate-green-pulse {
+      animation: gentleGreenFlash 3.8s ease-in-out infinite;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .animate-green-pulse {
+        animation: gentleGreenFlashDark 3.8s ease-in-out infinite;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased flex flex-col">
+
+  <!-- Main Header -->
+  <header class="w-full border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center">
+      <h1 class="text-lg sm:text-xl font-semibold tracking-tight text-slate-900 dark:text-white truncate">
+        <a href="/" class="hover:opacity-80 transition-opacity">unofficial-sois-blogs.github.io</a>
+      </h1>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+    <section aria-labelledby="pages-heading">
+      <h2 id="pages-heading" class="text-base sm:text-lg font-semibold text-slate-800 dark:text-slate-200 mb-3">
+        ページ
+      </h2>
+
+      <!-- Gentle green flashing status text -->
+      <p class="text-sm font-medium tracking-wider select-none animate-green-pulse mb-4" aria-live="polite">
+        準備中
+      </p>
+
+      <!-- Empty list ready for future page links -->
+      <ul class="divide-y divide-slate-200 dark:divide-slate-800">
+        <!-- <li><a href="example.html">サンプルページ</a></li> -->
+      </ul>
+    </section>
+  </main>
+
+</body>
+</html>
